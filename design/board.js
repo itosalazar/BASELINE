@@ -1,6 +1,7 @@
 (function () {
   const F = window.Fields, { S, keys, ico, btn, tabs } = window.Screens, $ = (s) => document.querySelector(s);
   document.querySelectorAll('[data-lockup]').forEach((e) => (e.innerHTML = F.lockup(e.dataset.lockup)));
+  $('#cover').innerHTML = F.cover() + F.lockup(560, true);
   document.querySelectorAll('[data-mark]').forEach((e) => (e.innerHTML = F.mark(e.dataset.mark)));
   const css = getComputedStyle(document.documentElement), hex = (v) => { let x = css.getPropertyValue(v).trim(); while (x.startsWith('var(')) x = css.getPropertyValue(x.slice(4, -1)).trim(); return x; };
   const lum = (h) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };

@@ -37,9 +37,6 @@ export function SessionRing({ data }: { data: Spoke[] }) {
   </svg>;
 }
 
-export const Mark = ({ size = 40 }: { size?: number }) => <svg className="logo" width={size} height={size} viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="20" r="16" fill="none" stroke="currentColor" strokeWidth="2.5" /><path d="M0 36H48" stroke="currentColor" strokeWidth="2.5" /><circle cx="24" cy="36" r="5" fill="currentColor" /></svg>;
-export const Lockup = ({ height, width }: { height?: number; width?: string }) => <svg className="logo" height={height} width={width} viewBox="0 0 268 48" role="img" aria-label="Baseline"><circle cx="22" cy="20" r="16" fill="none" stroke="currentColor" strokeWidth="2.5" /><path d="M0 36H268" stroke="currentColor" strokeWidth="2.5" /><circle cx="22" cy="36" r="5" fill="currentColor" /><text x="54" y="35.5" fontFamily="Barlow, sans-serif" fontWeight="600" fontSize="44" textLength="210" fill="currentColor">BASELINE</text></svg>;
-
 export function NotebookEdges({ part }: { part: 'first' | 'middle' | 'last' }) {
   const [a, b] = { first: [0, 1], middle: [2, 9], last: [10, 11] }[part] as [number, number];
   return <svg width="92" height="68" viewBox="0 0 92 68" aria-hidden="true">

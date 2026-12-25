@@ -3,7 +3,7 @@ export type Ctx = CanvasRenderingContext2D;
 export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 export const clamp = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 
-export const palette = { base: '#0a1127', signal: '#ff4a26', heat: '#ff7a2e', night: '#2a1430' };
+export const palette = { base: '#0a1127', signal: '#ff4a26', heat: '#ff7a2e', amber: '#ffb000', night: '#2a1430' };
 const stroke = (c: Ctx, color: string, width: number, alpha = 1) => { c.strokeStyle = color; c.lineWidth = width; c.globalAlpha = alpha; };
 const dot = (c: Ctx, x: number, y: number, r: number) => { c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); };
 
@@ -52,8 +52,8 @@ export function settle(c: Ctx, w: number, h: number, { calm, t, n = 23 }: { calm
 const hash = (i: number) => { const x = Math.sin(i * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
 const wave = (c: number, q: number) => Math.sin(c * 0.31 + q) * 0.6 + Math.sin(c * 0.83 + q * 2.1) * 0.4;
 const RUNS: [number, number, string, number][] = [[0.02, 0.2, '#ff8a1c', 1], [0.2, 0.11, '#ffe58a', 4], [0.5, 0.15, '#ff9a1f', 7], [0.63, 0.16, '#ffd84d', 2], [0.86, 0.06, '#ff7a2e', 9]];
-const BODY = 'M-3.4 -88H3.4V-84C8 -82 13 -81 14 -75C15.6 -66 16.4 -54 16 -42C15.6 -39.6 13.2 -39.6 12.8 -42L11.4 -62L11.8 -36H-11.8L-11.4 -62L-12.8 -42C-13.2 -39.6 -15.6 -39.6 -16 -42C-16.4 -54 -15.6 -66 -14 -75C-13 -81 -8 -82 -3.4 -84ZM-10.4 -37H-.9L-2.6 -2.4C-2.7 -.6 -3.4 0 -5 0H-9.8C-10.8 0 -11 -1 -10.2 -1.8L-8.8 -3.4ZM10.4 -37H.9L2.6 -2.4C2.7 -.6 3.4 0 5 0H9.8C10.8 0 11 -1 10.2 -1.8L8.8 -3.4Z';
-let body: Path2D | undefined;
+const BODY = 'M-3.4 -88H3.4V-84C8 -82 13 -81 14 -75C15.6 -66 16.4 -54 16 -42C15.6 -39.6 13.2 -39.6 12.8 -42L11.4 -62L11.8 -36H-11.8L-11.4 -62L-12.8 -42C-13.2 -39.6 -15.6 -39.6 -16 -42C-16.4 -54 -15.6 -66 -14 -75C-13 -81 -8 -82 -3.4 -84Z|M-10.4 -37H-.9L-2.6 -2.4C-2.7 -.6 -3.4 0 -5 0H-9.8C-10.8 0 -11 -1 -10.2 -1.8L-8.8 -3.4ZM10.4 -37H.9L2.6 -2.4C2.7 -.6 3.4 0 5 0H9.8C10.8 0 11 -1 10.2 -1.8L8.8 -3.4Z';
+let body: Path2D[] | undefined;
 const ramp = (c: Ctx, y0: number, y1: number, stops: [number, string][]) => { const g = c.createLinearGradient(0, y0, 0, y1); stops.forEach(([o, s]) => g.addColorStop(o, s)); return g; };
 
 function scene(c: Ctx, w: number, h: number, { hy, fy, fh, k, t, light }: { hy: number; fy: number; fh: number; k: number; t: number; light: number }) {
@@ -79,7 +79,7 @@ function scene(c: Ctx, w: number, h: number, { hy, fy, fh, k, t, light }: { hy: 
   for (let i = 0; i < 17; i++) { const l = (30 + 34 * hash(i + 801)) * k * (1 - i * 0.03) * (1 + 0.08 * Math.sin(t * 1.3 + i)); box(cx + (hash(i + 811) - 0.5) * 34 * k - l, hy + 3 + i * 7.2 * k, l * 2, 2.6 * k, '#ff9a1f', light * (0.62 - i * 0.034)); }
   c.globalAlpha = 1; c.fillStyle = ramp(c, fy, fy + fh * 0.55, [[0, 'rgba(42,20,48,.75)'], [1, 'rgba(42,20,48,0)']]);
   c.beginPath(); c.moveTo(cx - fh * 0.1, fy - 1); c.lineTo(cx + fh * 0.1, fy - 1); c.lineTo(cx + fh * 0.16, fy + fh * 0.55); c.lineTo(cx - fh * 0.16, fy + fh * 0.55); c.fill();
-  c.save(); c.translate(cx, fy); c.scale(fh / 100, fh / 100); c.fillStyle = palette.night; c.fill((body ??= new Path2D(BODY))); c.beginPath(); c.ellipse(0, -92.5, 5.4, 6.8, 0, 0, Math.PI * 2); c.fill(); c.restore();
+  c.save(); c.translate(cx, fy); c.scale(fh / 100, fh / 100); c.fillStyle = palette.night; (body ??= BODY.split('|').map((p) => new Path2D(p))).forEach((p) => c.fill(p)); c.beginPath(); c.ellipse(0, -92.5, 5.4, 6.8, 0, 0, Math.PI * 2); c.fill(); c.restore();
 }
 
 /** Where the welcome circle and its line sit for a given screen. The text starts below `line`. */
@@ -87,17 +87,24 @@ export function openingLayout(w: number, h: number) {
   const line = Math.round(clamp(h * 0.497, h * 0.34, Math.max(h * 0.34, h - 400)));
   return { line, r: Math.min(158, w * 0.405, (line - 56) / 2) };
 }
-/** k 0 is the opening, full bleed. k 1 is the same world held inside the circle. */
-export function opening(c: Ctx, w: number, h: number, { k, t, light }: { k: number; t: number; light: number }) {
-  const { line, r } = openingLayout(w, h), s = r / 158, reach = Math.hypot(w / 2, h * 0.6) + 8;
-  const R = lerp(reach, r, k), cy = lerp(h * 0.592, line - r, k), ink = clamp((k - 0.7) / 0.3);
-  c.save(); c.beginPath(); c.arc(w / 2, cy, R, 0, Math.PI * 2); c.clip();
-  scene(c, w, k < 1 ? h : line + 4, { hy: lerp(h * 0.664, line - 68 * s, k), fy: lerp(h * 0.744, line - 18 * s, k), fh: lerp(104, 82 * s, k), k: lerp(1, 0.72 * s, k), t, light });
+/** How far the circle and line have been drawn, 0 to 1. */
+export const drawIn = (x: number) => { const p = clamp(x); return p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2; };
+const mix = (a: string, b: string, t: number) => `rgb(${[1, 3, 5].map((i) => Math.round(lerp(parseInt(a.slice(i, i + 2), 16), parseInt(b.slice(i, i + 2), 16), t))).join()})`;
+
+/** k 0 is the opening, full bleed, with the logo's circle and line drawn around the figure. k 1 is the same world held inside that circle. */
+export function opening(c: Ctx, w: number, h: number, { k, t, light, ring }: { k: number; t: number; light: number; ring: number }) {
+  const { line, r } = openingLayout(w, h), s = r / 158, reach = Math.hypot(w / 2, h * 0.6) + 8, cx = w / 2;
+  const hy = h * 0.664, r0 = Math.min(w * 0.405, hy * 0.42), s0 = r0 / 158, fh = 104 * s0; /* the horizon crosses the chest, where the point sits */
+  c.save(); c.beginPath(); c.arc(cx, lerp(h * 0.592, line - r, k), lerp(reach, r, k), 0, Math.PI * 2); c.clip();
+  scene(c, w, k < 1 ? h : line + 4, { hy: lerp(hy, line - 68 * s, k), fy: lerp(hy + fh * 0.65, line - 18 * s, k), fh: lerp(fh, 82 * s, k), k: lerp(s0, 0.72 * s, k), t, light });
   c.restore();
-  if (ink > 0) {
-    stroke(c, palette.signal, 2.5, ink); c.beginPath(); c.arc(w / 2, cy, R, 0, Math.PI * 2); c.stroke();
-    stroke(c, palette.signal, 2.5); c.beginPath(); c.moveTo(w / 2 - (w / 2) * ink, line); c.lineTo(w / 2 + (w / 2) * ink, line); c.stroke();
-    c.fillStyle = palette.heat; dot(c, w / 2, line, 9 * ink); c.fill(); stroke(c, palette.heat, 1.5); dot(c, w / 2, line, 18 * ink); c.stroke();
+  if (ring > 0) {
+    const y = lerp(hy, line, k), R = lerp(r0, r, k), warm = clamp((k - 0.6) / 0.4), p = lerp(7.5 * s0, Math.max(7, 12 * s), k) * clamp(ring * 4);
+    stroke(c, mix(palette.base, palette.signal, warm), lerp(3, 2.5, k));
+    c.beginPath(); c.arc(cx, y - R, R, Math.PI * (0.5 - ring), Math.PI * (0.5 + ring)); c.stroke();
+    c.beginPath(); c.moveTo(cx - cx * ring, y); c.lineTo(cx + cx * ring, y); c.stroke();
+    c.fillStyle = mix(palette.amber, palette.signal, warm); dot(c, cx, y, p); c.fill();
+    c.fillStyle = palette.base; c.beginPath(); c.moveTo(cx - p * 0.52, y - p * 0.28); c.lineTo(cx + p * 0.52, y - p * 0.28); c.lineTo(cx, y + p * 0.6); c.fill();
   }
   c.globalAlpha = 1;
 }

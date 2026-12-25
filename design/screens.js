@@ -74,7 +74,7 @@
   };
 
   const S = {
-    intro: () => phone(`<div class="bgfield" style="left:0;top:0">${F.opening({ k: 0, t: 6 })}</div><div class="lock">${F.lockup(61)}</div><p class="t-label hint">Tap to continue</p>`, 'first'),
+    intro: () => phone(`<div class="bgfield" style="left:0;top:0">${F.opening({ k: 0, t: 6 })}</div><div class="lock">${F.lockup(239, true)}</div><p class="t-label hint">Tap to continue</p>`, 'first'),
     artwork: () => phone(`<div class="bgfield" style="left:0;top:0">${F.opening({ k: 0, t: 9 })}</div>`, 'first'),
     welcome: () => phone(`<div class="bgfield" style="left:0;top:0">${F.opening({ k: 1, t: 6 })}</div>
       <div class="view"><div style="height:400px"></div><h1 class="t-statement c-heat">Right now is one point. You are the whole circle.</h1>
@@ -82,7 +82,7 @@
     rules: () => phone(`<div class="view">${bar(ib('back', 'Back'))}<h1 class="t-statement c-heat" style="margin:12px 0 28px">Before you begin</h1>
       ${[['There is no score.', 'Baseline shows what you answered. It never tells you what that means about you.'], ['You can always stop.', 'Skip a statement, pause, or leave. Nothing resets and nobody keeps count of missed days.'], ['It stays on this phone.', 'No account. You can export or delete everything at any time.'], ['It is not treatment.', 'If you are struggling, a person will help more than an app can.']].map(([a, b]) => `<div style="border-top:1px solid var(--line-faint);padding:16px 0 18px"><h2 class="t-heading c-signal">${a}</h2><p class="t-body c-body" style="margin-top:4px">${b}</p></div>`).join('')}
       <button class="tb" style="padding:0;text-align:left;text-decoration:underline;text-underline-offset:4px">Find a helpline</button><div class="grow"></div>${btn('I understand', true)}</div>`),
-    home: () => phone(`<div class="view"><div class="bar" style="padding:0 0 0 12px"><span class="c-signal" style="line-height:0">${F.lockup(26)}</span>${ib('settings', 'Settings')}</div>
+    home: () => phone(`<div class="view"><div class="bar" style="padding:0 0 0 12px"><span class="c-signal" style="line-height:0">${F.lockup(145)}</span>${ib('settings', 'Settings')}</div>
       <div class="doors">${[
         ['Rapid Response', '20 statements,<br>about 90 seconds', F.horizon({ w: 230, h: 204, top: 80, bottom: 124, reach: 0.42, n: 12, elapsed: 2600 })],
         ['Deep Reflection', 'Six questions,<br>5 to 10 minutes', F.depth({ w: 230, h: 204, cx: 130, cy: 102, r0: 30, n: 9, gap: 13, ex: 5, ey: -2, nodes: [[0, 140], [3, 215, 1], [5, 20]] })],

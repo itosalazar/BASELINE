@@ -2,7 +2,8 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useStore } from '../data/store';
 import { Canvas } from '../ui/Canvas';
 import { horizon, settle } from '../ui/draw';
-import { Depth, Icon, Lockup } from '../ui/graphics';
+import { Depth, Icon } from '../ui/graphics';
+import { Lockup } from '../ui/Logo';
 import { IconBtn, Screen } from '../ui/parts';
 import { useStill } from '../ui/hooks';
 import { back, go } from '../ui/router';
@@ -24,7 +25,7 @@ export function Home({ art = false }: { art?: boolean }) {
     return () => clearTimeout(t);
   }, [art, shown, still]);
   const count = useStore((s) => s.settings.statementsPerSession), unsaved = useStore((s) => s.unsaved);
-  return <><div className="under" inert={art}><Screen title="Baseline" tabs="home" className="home" left={<h1 className="c-signal word"><button type="button" ref={logo} aria-label="Baseline. Show the artwork" onClick={() => go('home/art')}><Lockup height={26} /></button></h1>} right={<IconBtn icon="settings" label="Settings" onClick={() => go('settings')} />}>
+  return <><div className="under" inert={art}><Screen title="Baseline" tabs="home" className="home" left={<h1 className="c-signal word"><button type="button" ref={logo} aria-label="Baseline. Show the artwork" onClick={() => go('home/art')}><Lockup width={145} /></button></h1>} right={<IconBtn icon="settings" label="Settings" onClick={() => go('settings')} />}>
     {unsaved && <p className="note t-label" role="status">This browser isn’t letting Baseline save. What you write now will be lost when you close it. Private browsing is the usual reason.</p>}
     <div className="doors">
       <Door title="Rapid Response" text={`${count} statements,\nabout ${Math.round((count * 4.5) / 10) * 10} seconds`} to="rapid"><Canvas draw={(c, w, h) => horizon(c, w, h, { top: h * 0.39, bottom: h * 0.61, reach: 0.42, n: 12, elapsed: 2600 })} /></Door>

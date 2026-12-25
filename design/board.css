@@ -10,6 +10,7 @@ section[id] { padding: 112px 0 0; }
 main > section > h2 { font: 500 56px/60px var(--font-instrument); letter-spacing: -.015em; color: var(--text-statement); margin: 0 0 16px; }
 .intro { max-width: 62ch; margin: 0 0 40px; font-size: 20px; line-height: 30px; }
 .hero h1 { font: 500 clamp(44px, 7.4vw, 104px)/1 var(--font-instrument); letter-spacing: -.025em; color: var(--text-statement); margin: 0 0 56px; max-width: 13ch; max-width: 17ch; text-wrap: balance; }
+#cover { position: relative; overflow: hidden; max-width: 620px; margin: 0 0 72px; } #cover > svg { display: block; } .cover { width: 100%; height: auto; } #cover .lockup { position: absolute; left: 50%; bottom: 7.4%; width: 48%; transform: translateX(-50.7%); }
 .lead { font-size: 22px; line-height: 32px; margin: 0; } .hero .lead:first-child { color: var(--text-voice); }
 .cols { display: grid; gap: 32px; } .two { grid-template-columns: 1fr 1fr; gap: 64px; } .three { grid-template-columns: repeat(3, 1fr); } .four { grid-template-columns: repeat(4, 1fr); gap: 0; }
 .lists { margin-top: 72px; } .lists h2 { margin: 0 0 12px; } .lists ul { list-style: none; margin: 0; padding: 0; } .lists li { border-top: 1px solid var(--line-faint); padding: 12px 0; }

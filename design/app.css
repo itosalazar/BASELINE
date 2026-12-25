@@ -85,8 +85,8 @@
 
 /* opening scene */
 .phone.first { background: var(--ember-600); }
-.phone .lock { position: absolute; z-index: 2; pointer-events: none; left: 24px; right: 24px; top: 668px; color: var(--amber-400); }
-.phone .lock svg { width: 342px; height: auto; display: block; }
+.phone .lock { position: absolute; z-index: 2; pointer-events: none; left: 74px; top: 720px; color: var(--text-signal); }
+.phone .lock svg { display: block; }
 .phone .hint { position: absolute; left: 0; right: 0; bottom: 40px; text-align: center; color: var(--ember-100); }
 .phone.first .status { color: var(--ink-950); }
 

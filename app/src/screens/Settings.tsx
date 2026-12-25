@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { exportFile, handOver, store, useStore } from '../data/store';
 import type { Settings } from '../domain/types';
 import { Helpline } from '../ui/Helpline';
-import { Icon, Mark } from '../ui/graphics';
+import { Icon } from '../ui/graphics';
+import { Mark } from '../ui/Logo';
 import { Confirm, IconBtn, Screen, Toggle } from '../ui/parts';
 import { back, go } from '../ui/router';
 

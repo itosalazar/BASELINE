@@ -1,0 +1,49 @@
+/* BASELINE design tokens. The app build should import this file unchanged. */
+:root {
+  /* primitives */
+  --ink-950: #0a1127; --ink-900: #121b38; --ink-800: #1a2444; --ink-600: #313c61;
+  --iris-100: #dbd6ff;
+  --ember-100: #ffc4a3; --ember-300: #ff7a2e; --ember-400: #ff4a26;
+  --ember-500: #d27557; --ember-600: #b8322a; --ember-800: #5c2433; --ember-900: #2a1430;
+  --amber-400: #ffb000;
+
+  /* surfaces */
+  --bg-base: var(--ink-950); --bg-surface: var(--ink-900); --bg-raised: var(--ink-800);
+  --bg-signal: var(--ember-400); --bg-heat: var(--ember-300); --bg-tint: var(--ember-900);
+
+  /* text */
+  --text-statement: var(--ember-300); /* what the instrument asks */
+  --text-signal: var(--ember-400);    /* actions and live state */
+  --text-body: var(--ember-100);      /* explanation */
+  --text-muted: var(--ember-500);     /* metadata */
+  --text-voice: var(--iris-100);     /* the person's own words */
+  --text-on-signal: var(--ink-950);
+
+  /* lines */
+  --line-signal: var(--ember-400); --line-mid: var(--ember-600);
+  --line-faint: var(--ember-800); --line-neutral: var(--ink-600); --focus: var(--amber-400);
+
+  /* type */
+  --font-instrument: "Barlow", "DIN Alternate", "Bahnschrift", sans-serif;
+  --font-data: var(--font-instrument); /* always with tabular numerals */
+  --font-voice: "Epilogue", "Helvetica Neue", Arial, sans-serif;
+
+  /* space */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s6: 24px; --s8: 32px; --s12: 48px; --s24: 96px;
+
+  /* motion */
+  --t-commit: 140ms; --t-present: 240ms; --t-screen: 420ms;
+  --ease-out: cubic-bezier(.16, 1, .3, 1); --ease-snap: cubic-bezier(.7, 0, .2, 1);
+}
+.t-display { font: 500 64px/64px var(--font-instrument); letter-spacing: -.015em; }
+.t-statement { font: 500 38px/42px var(--font-instrument); letter-spacing: -.01em; }
+.t-statement-long { font: 500 31px/36px var(--font-instrument); letter-spacing: -.005em; }
+.t-title { font: 500 28px/32px var(--font-instrument); letter-spacing: -.005em; }
+.t-heading { font: 600 20px/24px var(--font-instrument); }
+.t-body { font: 400 17px/24px var(--font-instrument); }
+.t-label { font: 500 15px/20px var(--font-instrument); }
+.t-key { font: 600 22px/24px var(--font-instrument); }
+.t-data { font: 500 14px/20px var(--font-data); font-variant-numeric: tabular-nums; }
+.t-data-l { font: 500 34px/38px var(--font-data); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.t-voice-l { font: 400 23px/33px var(--font-voice); letter-spacing: -.01em; }
+.t-voice { font: 400 17px/26px var(--font-voice); }

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BASELINE design board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Epilogue:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="board.css">
+</head>
+<body>
+<header class="top"><a href="#statement" class="c-signal" data-lockup="30" aria-label="BASELINE"></a>
+<nav><a href="#statement">Statement</a><a href="#identity">Identity</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#fields">Fields</a><a href="#components">Components</a><a href="#motion">Motion</a><a href="#screens">Screens</a></nav></header>
+<main>
+<section id="statement" class="hero">
+  <h1>How you feel right now is not the complete story of your life.</h1>
+  <div class="cols two">
+    <p class="lead">BASELINE is an instrument for looking at how you see yourself. It asks short statements, notes how you answer, and keeps the evidence you write down. When a hard thought argues with that evidence, it puts the two side by side and lets you decide.</p>
+    <p class="lead c-body">It has the precision of a diagnostic screen and the warmth of a private journal. The precise part is the machine. The warm part is always you.</p>
+  </div>
+  <div class="cols two lists">
+    <div><h2 class="t-title c-heat">What it does</h2><ul><li>Asks one statement at a time and stays quiet between them.</li><li>Keeps accomplishments, moments and strengths in your own words.</li><li>Brings those words back when they are relevant.</li><li>Lets you skip, pause, stop, export and delete.</li></ul></div>
+    <div><h2 class="t-title c-heat">What it never does</h2><ul><li>Diagnose, score or rank you.</li><li>Treat a fast answer as honest, or a slow one as doubtful.</li><li>Invent good things, or insist that hard ones were good.</li><li>Count streaks, or mention the days you missed.</li></ul></div>
+  </div>
+  <table class="voice"><caption class="t-title c-heat">How it talks</caption><thead><tr><th scope="col">Moment</th><th scope="col">Baseline says</th><th scope="col">It would not say</th></tr></thead><tbody>
+    <tr><td>Session ends</td><td>Twenty statements answered.</td><td class="no">Amazing work! You’re glowing!</td></tr>
+    <tr><td>Back after three weeks</td><td>Rapid Response. 20 statements.</td><td class="no">You lost your streak.</td></tr>
+    <tr><td>A painful thought</td><td>Do they fit together? They don’t have to.</td><td class="no">See? You are good enough!</td></tr>
+    <tr><td>Slow answers</td><td>Half took under 1.6 s.</td><td class="no">You hesitated more than usual.</td></tr></tbody></table>
+</section>
+
+<section id="identity"><h2>Identity</h2>
+  <p class="intro">A whole circle touching a line at a single point. The circle is the person. The line is the baseline. The point is now: real, and very small compared with the rest.</p>
+  <div class="cols logo"><div class="cell c-signal big" data-lockup="110"></div></div>
+  <div class="cols four"><div class="cell c-signal" data-mark="120"></div><div class="cell solid" data-mark="120"></div><div class="cell"><div class="appicon c-signal" data-mark="118"></div></div><div class="cell sizes c-signal"><span data-mark="64"></span><span data-mark="32"></span><span data-mark="20"></span></div></div>
+  <div class="cols three rules"><p><b>Letters stand on the line.</b> The wordmark shares one baseline with the mark, and its capitals match the circle’s height.</p><p><b>One colour at a time.</b> Signal red on navy, or navy on signal red. Never outlined, tilted or filled in.</p><p><b>Clear space</b> is half the circle on every side. The mark alone holds down to 20 px.</p></div>
+</section>
+
+<section id="colour"><h2>Colour</h2>
+  <p class="intro">Heat against a night sky. The app glows red and orange on deep navy. Your own words are lavender, the one cool light on the screen, so you can always tell who is speaking. Colour never marks an answer as good or bad.</p>
+  <div class="swatches" id="sw"></div>
+  <table class="contrast"><caption class="t-heading c-heat">Contrast on the base navy</caption><thead><tr><th scope="col">Role</th><th scope="col">Sample</th><th scope="col">Ratio</th><th scope="col">Use</th></tr></thead><tbody id="ct"></tbody></table>
+</section>
+
+<section id="type"><h2>Type</h2>
+  <p class="intro">Two voices, never mixed. The instrument speaks in Barlow, a relative of the DIN lettering on the reference screens. Everything you write is set in Epilogue, rounder and wider, in lavender.</p>
+  <div class="cols two voices"><div><p class="t-display c-heat">I trust my creative judgment.</p><p class="t-label c-muted">Barlow, the instrument</p></div><div><p class="t-display c-voice" style="font-family:var(--font-voice);font-weight:400;font-size:46px;line-height:58px;letter-spacing:-.02em">Marta said I’m the person she calls.</p><p class="t-label c-muted">Epilogue, the person</p></div></div>
+  <div class="ramp" id="ramp"></div>
+</section>
+
+<section id="fields"><h2>Fields</h2>
+  <p class="intro">Each part of the app has its own drawing, all made from the same thin lines. Straight lines are the instrument, circles are the person. Nothing is decoration: every number, dot and spoke comes from something you did.</p>
+  <div class="fields">
+    <figure><div class="fx" id="f1"></div><figcaption><b>Horizon</b> Rapid Response. Lines converge on the statement and lean towards your answer.</figcaption></figure>
+    <figure><div class="fx" id="f2"></div><figcaption><b>Depth</b> Deep Reflection. Rings drift outward from a still centre.</figcaption></figure>
+    <figure><div class="fx" id="f3"></div><figcaption><b>Session ring</b> One spoke per statement. Every session leaves a different shape.</figcaption></figure>
+    <figure><div class="fx" id="f4" data-settle></div><figcaption><b>Settle</b> Reset. Disturbed lines ease towards parallel, and never go flat.</figcaption></figure>
+  </div>
+</section>
+
+<section id="components"><h2>Components</h2>
+  <p class="intro">Square corners for the instrument, round shapes only for things that stand for you. Every target is at least 44 px. No and Yes always have the same size, weight and colour.</p>
+  <div class="comps" id="comps"></div>
+</section>
+
+<section id="motion"><h2>Motion</h2>
+  <p class="intro">The field does the moving, so the words can hold still. Between statements every line returns to parallel for a moment. That flat beat is the only feedback.</p>
+  <table class="spec"><thead><tr><th scope="col">Moment</th><th scope="col">What happens</th><th scope="col">Time</th></tr></thead><tbody>
+    <tr><td>Opening</td><td>Light falls on one small figure. The orange world closes into a circle around them, and that circle is the logo. A tap skips it, and it plays in full only on first launch.</td><td>5.6 s</td></tr>
+    <tr><td>Present</td><td>Lines open from flat, the statement fades up. The clock starts only when this has finished.</td><td>240 ms</td></tr>
+    <tr><td>Wait</td><td>A line grows outward under the statement. It slows as it goes, never runs out and never changes colour.</td><td>Open</td></tr>
+    <tr><td>Drag</td><td>The vertex follows your finger exactly, the statement drifts a little with it, the near side brightens.</td><td>Live</td></tr>
+    <tr><td>Arm</td><td>Past 88 px the matching button lights and the phone taps once. Pull back to cancel.</td><td>Instant</td></tr>
+    <tr><td>Commit</td><td>Lines snap flat, the statement goes, the next one starts.</td><td>140 ms</td></tr>
+    <tr><td>Interrupted</td><td>If the app loses focus the session pauses, and that statement’s time is thrown away.</td><td>Instant</td></tr>
+    <tr><td>Reduce motion</td><td>The field stays still and statements swap in place. Nothing is lost.</td><td>0 ms</td></tr></tbody></table>
+</section>
+
+<section id="screens"><h2>Screens</h2>
+  <div class="livewrap"><div id="intro"></div><div><h3 class="t-statement c-heat">The opening</h3><p class="lead c-body">It plays once and settles into the welcome screen, where the light keeps falling inside the circle. Tap the screen to skip ahead.</p><p style="margin:24px 0 0;max-width:220px"><span class="phone" style="all:unset"><button class="btn" id="replay"><span>Play again</span></button></span></p></div></div>
+  <div class="livewrap"><div id="live"></div><div><h3 class="t-statement c-heat">Rapid Response</h3><p class="lead c-body">Try it. Drag right for yes, left for no, down for unsure. You can also use the buttons or the arrow keys. It runs ten statements, then draws your own session ring.</p></div></div>
+  <div id="shots"></div>
+</section>
+</main>
+<script src="fields.js"></script><script src="screens.js"></script><script src="live.js"></script><script src="intro.js"></script><script src="board.js"></script>
+</body></html>

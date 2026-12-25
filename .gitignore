@@ -1,0 +1,9 @@
+# film stills used as inspiration: not ours to republish
+references/
+# local assistant settings
+.claude/
+node_modules/
+dist/
+.DS_Store
+.vercel/
+.env*

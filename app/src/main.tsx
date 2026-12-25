@@ -10,6 +10,7 @@ import { registerSW } from 'virtual:pwa-register';
 import { App } from './App';
 import { store } from './data/store';
 
-registerSW();
+/* A new version waits for the next opening. The default is to reload at once, which would lose an entry being written. */
+registerSW({ onNeedReload: () => {} });
 void store.load();
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>);

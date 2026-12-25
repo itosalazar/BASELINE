@@ -43,7 +43,8 @@ export function EditEntry({ id, statementId }: { id?: string; statementId?: numb
     back('archive');
   };
   return <Screen title={id ? 'Edit entry' : 'New entry'} left={<IconBtn icon="close" label="Close" onClick={() => (changed && text.trim() ? setLeaving(true) : back('archive'))} />} foot={<Btn fill icon={null} disabled={!ready} onClick={save}>Save</Btn>}>
-    <h1 className="t-title c-heat gap-t">{statement?.followUp ?? (id ? 'Edit entry' : 'What would you like to remember?')}</h1>
+    {statement?.followUp && <div className="gap-t about"><p className="t-label c-muted">You answered yes to</p><p className="t-body">{statement.text}</p></div>}
+    <h1 className={`t-title c-heat ${statement?.followUp ? '' : 'gap-t'}`}>{statement?.followUp ?? (id ? 'Edit entry' : 'What would you like to remember?')}</h1>
     <div className="underlined"><VoiceField label="Your entry" placeholder="In your own words" value={text} onChange={setText} /></div>
     <h2 className="t-heading c-heat sub">What kind of thing is it?</h2>
     <div className="chips wrap">{categoryIds.map((c) => <Chip key={c} on={c === category} onClick={() => setCategory(c)}>{entryCategories[c].name}</Chip>)}</div>
@@ -59,7 +60,7 @@ export function LinkStatement({ id }: { id: string }) {
   const low = query.trim().toLowerCase().replace(/'/g, '’'), found = statements.filter((s) => s.text.toLowerCase().replace(/'/g, '’').includes(low));
   return <Screen title="Link a statement" left={<IconBtn icon="back" label="Back" onClick={() => back(`entry/${id}`)} />} right={entry.statementId ? <TextBtn onClick={() => pick(undefined)}>Remove link</TextBtn> : undefined}>
     <h1 className="t-title c-heat">Which statement does this answer?</h1>
-    <label className="inp"><Icon name="search" /><input type="search" className="t-body" aria-label="Search statements" placeholder="Search 100 statements" value={query} onChange={(e) => setQuery(e.target.value)} /></label>
+    <label className="inp"><Icon name="search" /><input type="search" className="t-body" aria-label="Search statements" placeholder={`Search ${statements.length} statements`} value={query} onChange={(e) => setQuery(e.target.value)} /></label>
     {found.length ? <div className="rows">{found.map((s) => <button type="button" className="li" key={s.id} aria-pressed={s.id === entry.statementId} onClick={() => pick(s.id)}><span>{s.text}</span>{s.id === entry.statementId && <Icon name="check" />}</button>)}</div> : <p className="t-body lead">Nothing matches. Try another word.</p>}
   </Screen>;
 }

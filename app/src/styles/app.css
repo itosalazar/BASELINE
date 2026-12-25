@@ -97,8 +97,10 @@ canvas { display: block; width: 100%; height: 100%; }
 /* reflection and paper */
 /* the graphic takes the room above the words and has faded out completely before they start */
 .hero { flex: 1 1 0; min-height: 190px; margin: calc(-56px - var(--top)) calc(-1 * var(--s6)) 24px; pointer-events: none; -webkit-mask-image: linear-gradient(#000 64%, transparent); mask-image: linear-gradient(#000 64%, transparent); } .hero .depth { display: block; width: 100%; height: 100%; } .deep-intro .bar { position: relative; z-index: 1; } .deep-intro .lead { margin-bottom: 16px; }
-.depth.corner { position: absolute; z-index: -1; right: 0; top: calc(var(--top) + 56px); } .count-row { display: flex; align-items: center; min-height: 44px; } .question { margin: 90px 0 18px; }
-@media (max-height: 660px) { .question { margin-top: 40px; } }
+.depth.corner { position: absolute; z-index: -1; right: 0; top: calc(var(--top) + 56px); } .count-row { display: flex; align-items: center; min-height: 44px; } .question { margin: 112px 0 18px; } .about { margin-bottom: 18px; }
+/* the graphic always ends above the question */
+@media (max-height: 660px) { .depth.corner { width: 104px; height: 92px; } .question { margin-top: 56px; } }
+@media (max-height: 460px) { .depth.corner { display: none; } .question { margin-top: 4px; } }
 .keep li, .answers li { border-top: 1px solid var(--line-faint); padding: 16px 0; } .keep li { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; } .keep li > div { min-width: 0; } .keep .t-voice { margin-top: 10px; } .keep .tog-hit { margin-top: -8px; }
 .answers { margin-top: 14px; } .answers h2 + *, .answers p + .row { margin-top: 8px; } .over { flex-wrap: wrap; gap: 6px 18px; }
 .sheet { border: 1px solid var(--text-voice); margin-bottom: 14px; } .part { display: grid; grid-template-columns: 34px 1fr; border-top: 1px solid rgb(219 214 255 / .28); padding: 11px 14px 11px 0; } .part:first-child { border-top: 0; } .part .no { text-align: center; color: var(--text-statement); font: 600 17px/22px var(--font-instrument); } .part h2 { font: 600 17px/22px var(--font-instrument); color: var(--text-statement); } .part .t-voice { font-size: 15px; line-height: 21px; color: var(--text-voice); margin-top: 3px; }

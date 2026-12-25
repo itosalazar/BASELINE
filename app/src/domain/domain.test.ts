@@ -19,13 +19,21 @@ const session = (at: number, ids: number[], answer: Answer = 'yes'): Session => 
 const entry = (id: string, text: string, category: Entry['category'], offerInReset = true): Entry => ({ id, text, category, offerInReset, createdAt: Number(id), updatedAt: 0, source: 'manual' });
 
 describe('library', () => {
-  it('holds the 100 statements from the brief, in eight subjects', () => {
-    expect(statements).toHaveLength(100);
-    expect(new Set(statements.map((s) => s.id)).size).toBe(100);
-    expect(new Set(statements.map((s) => s.text)).size).toBe(100);
-    const count = (c: string) => statements.filter((s) => s.category === c).length;
-    expect(Object.keys(categories).map(count)).toEqual([15, 15, 15, 15, 10, 10, 10, 10]);
-    expect(statements.filter((s) => s.polarity === 'self-critical').every((s) => s.id >= 46 && s.id <= 60)).toBe(true);
+  it('holds 200 statements, 25 for each of eight subjects, with the brief’s 100 still first', () => {
+    expect(statements).toHaveLength(200);
+    expect(statements.map((s) => s.id).sort((a, b) => a - b)).toEqual(Array.from({ length: 200 }, (_, i) => i + 1));
+    expect(new Set(statements.map((s) => s.text.toLowerCase())).size).toBe(200);
+    const count = (c: string, from = statements) => from.filter((s) => s.category === c).length;
+    expect(Object.keys(categories).map((c) => count(c))).toEqual(Array(8).fill(25));
+    const brief = statements.filter((s) => s.id <= 100);
+    expect(Object.keys(categories).map((c) => count(c, brief))).toEqual([15, 15, 15, 15, 10, 10, 10, 10]);
+    expect(statements.filter((s) => s.polarity === 'self-critical').every((s) => (s.id >= 46 && s.id <= 60) || (s.id >= 131 && s.id <= 140))).toBe(true);
+  });
+  it('is written to fit: short, finished sentences with curly quotes', () => {
+    for (const s of statements) { expect(s.text.length, s.text).toBeLessThanOrEqual(80); expect(s.text, s.text).toMatch(/^[A-Z].*\.$/); expect(s.text + (s.followUp ?? ''), s.text).not.toMatch(/['"]/); if (s.followUp) expect(s.followUp).toMatch(/[?.]$/); }
+    for (const q of questions) { expect(q.text.length, q.text).toBeLessThanOrEqual(80); expect(q.text, q.text).not.toMatch(/['"]/); expect(q.prompts, q.id).toHaveLength(3); }
+    expect(new Set(questions.map((q) => q.id)).size).toBe(48);
+    expect(statements.some((s) => needsAPerson(s.text)) || questions.some((q) => needsAPerson(q.text))).toBe(false);
   });
 });
 
@@ -44,15 +52,15 @@ describe('selection', () => {
     for (let seed = 1; seed <= 200; seed++) { const p = selectStatements({ statements, sessions: [], count: 20, random: rng(seed) }); p.forEach((s, i) => { if (i && p[i - 1]!.category === s.category) touching++; }); }
     expect(touching / 200).toBeLessThan(0.25);
   });
-  it('never repeats the previous session, and reaches the whole library within three weeks of daily use', () => {
+  it('never repeats the previous session, and reaches the whole library within six weeks of daily use', () => {
     const past: Session[] = [], random = rng(7), seen = new Set<number>();
-    for (let day = 0; day < 21; day++) {
+    for (let day = 0; day < 42; day++) {
       const ids = selectStatements({ statements, sessions: past, count: 20, now: day * DAY, random }).map((s) => s.id);
       const before = new Set(past.at(-1)?.planned ?? []);
       expect(ids.some((id) => before.has(id))).toBe(false);
       ids.forEach((id) => seen.add(id)); past.push(session(day * DAY + 1, ids));
     }
-    expect(seen.size).toBe(100);
+    expect(seen.size).toBe(statements.length);
   });
   it('leaves out inactive statements', () => {
     const some = statements.map((s) => ({ ...s, active: s.id % 2 === 0 }));
@@ -91,10 +99,11 @@ describe('evidence', () => {
 });
 
 describe('reflection', () => {
-  it('asks six questions from six themes and rotates through the bank', () => {
+  it('asks six questions from six themes and repeats none for seven sessions', () => {
     const past: Reflection[] = [], seen = new Set<string>();
-    for (let w = 1; w <= 8; w++) {
+    for (let w = 1; w <= 12; w++) {
       const six = chooseQuestions(past, rng(w));
+      if (w <= 7) expect(six.some((x) => seen.has(x.id)), `session ${w}`).toBe(false);
       expect(new Set(six.map((x) => x.theme)).size).toBe(6);
       six.forEach((x) => seen.add(x.id));
       past.push({ id: String(w), medium: 'app', startedAt: w * 7 * DAY, finishedAt: 0, position: 0, items: six.map((x) => ({ questionId: x.id, text: '' })) });

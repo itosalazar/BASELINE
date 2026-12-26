@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
 import { useStore } from './data/store';
 import { EditEntry, EntryView, LinkStatement } from './screens/Entry';
 import { Archive } from './screens/Archive';
@@ -18,6 +18,7 @@ import { RapidRun } from './screens/RapidRun';
 import { SettingsScreen } from './screens/Settings';
 import { useStill } from './ui/hooks';
 import { usePath } from './ui/router';
+import { Upright, useTilted } from './ui/Upright';
 
 /** Returns the screen for a path, and the key that decides when it is a new screen. */
 function route(path: string): [key: string, screen: ReactNode] {
@@ -39,8 +40,10 @@ function route(path: string): [key: string, screen: ReactNode] {
 }
 
 export function App() {
-  const path = usePath(), ready = useStore((s) => s.ready), onboarded = useStore((s) => s.settings.onboarded), still = useStill();
-  if (!ready) return <div className="app" />;
+  const path = usePath(), ready = useStore((s) => s.ready), onboarded = useStore((s) => s.settings.onboarded), still = useStill(), tilted = useTilted(), begun = useRef(false);
+  /* Opened on its side: nothing starts until the phone is upright. */
+  if (ready && !tilted) begun.current = true;
+  if (!begun.current) return <><div className="app" />{tilted && <Upright />}</>;
   const [key, screen] = onboarded ? route(path) : path === 'rules' ? ['rules', <Rules />] : ['opening', <Opening />];
-  return <div className={`app ${still ? 'still' : ''}`} key={key}>{screen}</div>;
+  return <><div className={`app ${still ? 'still' : ''}`} key={key} inert={tilted}>{screen}</div>{tilted && <Upright />}</>;
 }

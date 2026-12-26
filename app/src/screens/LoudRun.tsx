@@ -82,8 +82,8 @@ function Run({ today }: { today: Line[] }) {
     document.title = 'Say Out Loud · Baseline';
     const hidden = () => { if (document.hidden) pause(); };
     const key = (e: KeyboardEvent) => { if (e.key === 'Escape') pause(); else if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); };
-    document.addEventListener('visibilitychange', hidden); addEventListener('pagehide', pause); addEventListener('keydown', key);
-    return () => { document.removeEventListener('visibilitychange', hidden); removeEventListener('pagehide', pause); removeEventListener('keydown', key); };
+    document.addEventListener('visibilitychange', hidden); addEventListener('pagehide', pause); addEventListener('tilt', pause); addEventListener('keydown', key);
+    return () => { document.removeEventListener('visibilitychange', hidden); removeEventListener('pagehide', pause); removeEventListener('tilt', pause); removeEventListener('keydown', key); };
   }, [pause, step]);
 
   const paused = phase === 'paused', yours = phase === 'turn', waits = yours && !auto;

@@ -88,8 +88,8 @@ export function RapidRun() {
       if (e.key === 'Escape') pause();
       const a = KEYS[e.key]; if (a && !e.repeat) { e.preventDefault(); void respond(a); }
     };
-    document.addEventListener('visibilitychange', hidden); addEventListener('blur', pause); addEventListener('pagehide', pause); addEventListener('keydown', key);
-    return () => { document.removeEventListener('visibilitychange', hidden); removeEventListener('blur', pause); removeEventListener('pagehide', pause); removeEventListener('keydown', key); };
+    document.addEventListener('visibilitychange', hidden); addEventListener('blur', pause); addEventListener('pagehide', pause); addEventListener('tilt', pause); addEventListener('keydown', key);
+    return () => { document.removeEventListener('visibilitychange', hidden); removeEventListener('blur', pause); removeEventListener('pagehide', pause); removeEventListener('tilt', pause); removeEventListener('keydown', key); };
   }, [pause, respond]);
 
   const down = (e: PointerEvent) => {

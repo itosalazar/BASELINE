@@ -5,6 +5,9 @@ import { Archive } from './screens/Archive';
 import { DeepIntro, DeepWrite, ReflectionView } from './screens/Deep';
 import { Home } from './screens/Home';
 import { Insights } from './screens/Insights';
+import { LoudDone, LoudIntro, LoudMirror, LoudTen, LoudVoice } from './screens/Loud';
+import { LoudRun } from './screens/LoudRun';
+import { OwnPhraseEdit, Phrases } from './screens/Phrases';
 import { Opening } from './screens/Opening';
 import { PaperBook, PaperPage, PaperWhy, PaperWrite } from './screens/Paper';
 import { Reset } from './screens/Reset';
@@ -23,8 +26,10 @@ function route(path: string): [key: string, screen: ReactNode] {
     rapid: () => <RapidIntro />, 'rapid/run': () => <RapidRun />, deep: () => <DeepIntro />, 'deep/write': () => <DeepWrite />,
     paper: () => <PaperWhy />, 'paper/book': () => <PaperBook />, 'paper/page': () => <PaperPage />, 'paper/write': () => <PaperWrite />,
     archive: () => <Archive />, insights: () => <Insights />, settings: () => <SettingsScreen />,
+    loud: () => <LoudIntro />, 'loud/ten': () => <LoudTen />, 'loud/voice': () => <LoudVoice />, 'loud/mirror': () => <LoudMirror />, 'loud/run': () => <LoudRun />, 'loud/done': () => <LoudDone />, phrases: () => <Phrases />, 'phrases/new': () => <OwnPhraseEdit />,
   };
   if (one[path]) return [path, one[path]()];
+  if (name === 'phrases' && id) return [path, <OwnPhraseEdit id={id} />];
   if (name === 'reset') return ['reset', <Reset step={Number(id) || 1} />];
   if (name === 'session' && id) return [path, sub === 'answers' ? <Answers id={id} /> : <Complete id={id} />];
   if (name === 'reflection' && id) return [path, <ReflectionView id={id} />];

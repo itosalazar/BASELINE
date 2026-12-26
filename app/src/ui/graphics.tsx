@@ -48,6 +48,7 @@ const paths = {
   pause: 'M8 5V19M16 5V19', close: 'M5 5L19 19M19 5L5 19', back: 'M15 4L7 12L15 20', next: 'M9 4L17 12L9 20', arrow: 'M3 12H20M14 6L20 12L14 18', plus: 'M12 4V20M4 12H20',
   search: 'M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M15.5 15.5L21 21', mic: 'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3M5 11a7 7 0 0 0 14 0M12 18V22', stop: 'M6 6H18V18H6Z',
   settings: 'M3 7H12M18 7H21M3 17H6M12 17H21M15 4a3 3 0 1 0 0 6a3 3 0 1 0 0-6M9 14a3 3 0 1 0 0 6a3 3 0 1 0 0-6', play: 'M7 4L19 12L7 20Z', check: 'M4 13L10 19L20 6',
+  heart: 'M12 20.5L3.8 12.3a5 5 0 0 1 7.1-7.1L12 6.3l1.1-1.1a5 5 0 0 1 7.1 7.1Z', swap: 'M4 8H19M16 5L19 8L16 11M20 16H5M8 13L5 16L8 19',
 };
 export type IconName = keyof typeof paths;
 export const Icon = ({ name }: { name: IconName }) => <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d={paths[name]} /></svg>;

@@ -3,7 +3,7 @@ export type Ctx = CanvasRenderingContext2D;
 export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 export const clamp = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 
-export const palette = { base: '#0a1127', signal: '#ff4a26', heat: '#ff7a2e', amber: '#ffb000', night: '#2a1430' };
+export const palette = { base: '#0a1127', signal: '#ff4a26', heat: '#ff7a2e', amber: '#ffb000', night: '#2a1430', voice: '#dbd6ff' };
 const stroke = (c: Ctx, color: string, width: number, alpha = 1) => { c.strokeStyle = color; c.lineWidth = width; c.globalAlpha = alpha; };
 const dot = (c: Ctx, x: number, y: number, r: number) => { c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); };
 
@@ -47,6 +47,26 @@ export function settle(c: Ctx, w: number, h: number, { calm, t, n = 23 }: { calm
   const px = w * (0.5 + 0.38 * Math.sin(t * 0.55 + 0.5));
   marker(c, px, y(px, mid), 6);
 }
+
+/** Sound travelling out along the baseline from the point. talk 0 is a flat line, waiting. */
+export function voice(c: Ctx, w: number, { y, talk, t, amp = 34, spread = 0.3, cx = w / 2, r = 5, color = palette.signal }: { y: number; talk: number; t: number; amp?: number; spread?: number; cx?: number; r?: number; color?: string }) {
+  for (let i = talk > 0.01 ? 4 : 0; i >= 0; i--) {
+    const k = amp * talk * (1 - i * 0.2);
+    stroke(c, palette.signal, i ? 1 : 2.5, i ? 0.62 - i * 0.11 : 1); c.lineJoin = 'round'; c.beginPath();
+    for (let x = 0; x <= w + 3; x += 3) {
+      const u = (x - cx) / (w * spread), a = Math.abs(x - cx), env = Math.exp(-u * u * 1.4) * Math.min(1, a / 26), beat = 0.45 + 0.55 * Math.abs(Math.sin(a * 0.034 + 0.6 - t * 0.7));
+      c.lineTo(x, y + (i % 2 ? -1 : 1) * k * env * beat * (0.68 * Math.sin(a * 0.2 - t * 5 - i * 0.5) + 0.32 * Math.sin(a * 0.37 - t * 3 + i * 0.8)));
+    }
+    c.stroke();
+  }
+  point(c, cx, y, r, color);
+}
+export function point(c: Ctx, cx: number, y: number, r: number, color: string) {
+  c.globalAlpha = 1; c.fillStyle = color; dot(c, cx, y, r); c.fill();
+  if (r > 8) { c.fillStyle = palette.base; c.beginPath(); c.moveTo(cx - r * 0.52, y - r * 0.28); c.lineTo(cx + r * 0.52, y - r * 0.28); c.lineTo(cx, y + r * 0.6); c.fill(); }
+}
+/** The person's turn, opening out from the point along the line. */
+export function turn(c: Ctx, w: number, y: number, p: number) { stroke(c, palette.voice, 4); c.beginPath(); c.moveTo((w / 2) * (1 - p), y); c.lineTo((w / 2) * (1 + p), y); c.stroke(); }
 
 /* ---- The opening: one figure under a shaft of falling light ---- */
 const hash = (i: number) => { const x = Math.sin(i * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };

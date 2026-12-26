@@ -17,12 +17,15 @@ npm run preview   # serve the built version
 - `src/data`: saving on the device (IndexedDB), export, the printable journal page.
 - `src/ui`: drawing, shared components, navigation.
 - `src/screens`: one file per flow.
+- `src/content/phrases.ts`: the 150 phrases for Say Out Loud. After changing any, record the voice again with `tools/voice/make.py`, which explains how.
+- `src/assets/voice-baseline.bin`: those recordings, made on a computer with the open Kokoro-82M model (Apache 2.0). `src/ui/pulse.ts` makes the background sound from notes, so there is no file for it.
 - `src/styles/tokens.css`: an exact copy of `design/tokens.css`. A test fails if they drift apart.
 
 ## Rules the code keeps
 
 - Counts and medians only. Nothing turns answers into a score.
 - A response time comes from the monotonic clock and starts once the statement is fully drawn. A pause, a lost focus or a skip means no time is recorded.
+- Say Out Loud saves favourites and phrases, never that a session happened. The camera picture goes straight to the screen and has no sound.
 - Reset never stores the thought. Paper sessions store only the date.
 - The built page has a content policy that blocks requests to any other site.
 

@@ -6,7 +6,8 @@
     pause: I('M8 5V19M16 5V19'), close: I('M5 5L19 19M19 5L5 19'), back: I('M15 4L7 12L15 20'), next: I('M9 4L17 12L9 20'),
     arrow: I('M3 12H20M14 6L20 12L14 18'), plus: I('M12 4V20M4 12H20'), search: I('M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M15.5 15.5L21 21'),
     mic: I('M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3M5 11a7 7 0 0 0 14 0M12 18V22'),
-    settings: I('M3 7H12M18 7H21M3 17H6M12 17H21M15 4a3 3 0 1 0 0 6a3 3 0 1 0 0-6M9 14a3 3 0 1 0 0 6a3 3 0 1 0 0-6'), play: I('M7 4L19 12L7 20Z')
+    settings: I('M3 7H12M18 7H21M3 17H6M12 17H21M15 4a3 3 0 1 0 0 6a3 3 0 1 0 0-6M9 14a3 3 0 1 0 0 6a3 3 0 1 0 0-6'), play: I('M7 4L19 12L7 20Z'),
+    heart: I('M12 20.5L3.8 12.3a5 5 0 0 1 7.1-7.1L12 6.3l1.1-1.1a5 5 0 0 1 7.1 7.1Z'), swap: I('M4 8H19M16 5L19 8L16 11M20 16H5M8 13L5 16L8 19'), again: I('M4.5 12a7.5 7.5 0 1 0 2.6-5.7M4 4V8.5H8.5')
   };
   const tri = { no: 'M12 1V15L1 8Z', yes: 'M4 1V15L15 8Z', unsure: 'M1 4H15L8 15Z' };
   const T = (k) => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${tri[k]}"/></svg>`;
@@ -166,5 +167,56 @@
       <p class="t-label c-muted" style="margin-top:12px">Stored on this phone only. Baseline cannot read it.</p><button class="tb" style="padding:0;text-align:left;margin-top:6px;text-decoration:underline;text-underline-offset:4px">Find a helpline</button><div class="grow"></div>
       <div class="row between" style="border-top:1px solid var(--line-mid);padding-top:12px"><div><p class="t-label c-body">App created by Ito Salazar</p><a class="site" href="https://www.itosalazar.com">www.itosalazar.com</a></div><span class="c-signal" style="line-height:0">${F.mark(40)}</span></div></div>`)
   };
+  /* ---- Say Out Loud: Baseline speaks in orange, and the phrase turns lavender when it is yours to say ---- */
+  const TEN = [['I am good enough.', 1], ['It will be a great day.', 1], ['I’ll pay attention to the positive.', 1], ['I can take this one step at a time.'], ['My voice deserves to be heard.'], ['I have handled hard days before.'], ['I can ask for help.'], ['I am allowed to go slowly.'], ['What I do today matters.'], ['I am on my own side.']];
+  const heart = (on, label = 'Favourite') => `<button class="ib heart ${on ? 'on' : ''}" aria-label="${label}">${ico.heart}</button>`;
+  const pick = (on, t, d, art) => `<button class="pick ${on ? 'on' : ''}"><span class="radio"></span><span class="stack g1"><span class="t-heading ${on ? 'c-heat' : 'c-signal'}">${t}</span><span class="t-body c-body">${d}</span></span></button>`;
+  const more = (a, b) => `<div class="li" style="min-height:56px"><span>${a}</span><span class="row g2 c-muted t-label">${b}${ico.next}</span></div>`;
+  const pads = (mid, label) => `<div class="pads"><button class="pad" aria-label="Previous phrase">${ico.back}</button><button class="pad main" aria-label="${label}">${ico[mid]}</button><button class="pad" aria-label="Next phrase">${ico.next}</button></div>`;
+  /* stands in for the live front camera */
+  const mirror = (mine) => `<div class="mirror ${mine ? 'mine' : ''}"><div class="glow"></div><svg width="316" height="316" viewBox="0 0 316 316" aria-hidden="true"><path d="M158 74C184 74 200 95 199 124C198 152 184 178 172 184V204C186 216 232 220 256 238C276 253 284 286 288 330H28C32 286 40 253 60 238C84 220 130 216 144 204V184C132 178 118 152 117 124C116 95 132 74 158 74Z" fill="var(--ember-900)"/></svg></div><div class="mring ${mine ? 'mine' : ''}"></div>`;
+  const loudBar = (n) => `<div class="bar">${ib('close', 'End')}<span class="count t-data c-body" style="font-size:15px">${n} of 10</span>${heart(n <= 3)}</div>`;
+  Object.assign(S, {
+    home4: () => phone(`<div class="view"><div class="bar" style="padding:0 0 0 12px"><span class="c-signal" style="line-height:0">${F.lockup(145)}</span>${ib('settings', 'Settings')}</div>
+      <div class="doors quad">${[
+        ['Rapid Response', '20 statements,<br>about 90 seconds', F.horizon({ w: 200, h: 149, top: 58, bottom: 91, reach: 0.32, n: 11, elapsed: 2600 })],
+        ['Deep Reflection', 'Six questions,<br>5 to 10 minutes', F.depth({ w: 200, h: 149, cx: 104, cy: 74, r0: 22, n: 9, gap: 11, ex: 4, ey: -1.5, nodes: [[0, 140], [3, 215, 1], [5, 20]] })],
+        ['Reset', 'Four short steps,<br>2 to 5 minutes', F.settle({ w: 200, h: 149, n: 13, calm: 0.7, t: 1 })],
+        ['Say Out Loud', 'Ten phrases,<br>about 3 minutes', F.voice({ w: 200, h: 149, y: 74, amp: 40, cx: 92, spread: 0.36, r: 5, t: 0.4 })]
+      ].map(([t, d, g]) => `<button class="door"><div class="bgfield">${g}</div><div class="veil"></div><h2 class="t-title c-heat">${t}</h2><p class="t-label c-body">${d}</p><span class="go">${ico.arrow}</span></button>`).join('')}</div></div>${tabs('Home')}`),
+    loudIntro: () => phone(`<div class="bgfield" style="left:0;top:86px">${F.voice({ h: 130, y: 65, amp: 46, t: 0.4 })}</div><div class="view">${bar(ib('back', 'Back'))}<div style="height:128px"></div>
+      <h1 class="t-statement c-heat">Ten phrases to say out loud.</h1><p class="t-body c-body" style="margin:12px 0 22px">Leave out any that don’t ring true today.</p>
+      <div class="picks">${pick(1, 'In the mirror', 'Hear each phrase, then say it back while you look at yourself.')}${pick(0, 'Read and listen', 'Hear each phrase and follow the words. No need to speak.')}</div>
+      <div style="margin-top:14px">${more('Today’s ten', '3 favourites, 7 new')}${more('Voice', 'Baseline')}</div>
+      <div class="grow"></div>${btn('Start', true)}</div>`),
+    loudTen: () => phone(`<div class="view">${bar(ib('back', 'Back'), '<button class="tb">Browse all</button>')}<h1 class="t-title c-heat" style="margin-top:4px">Today’s ten</h1><p class="t-body c-body" style="margin:6px 0 14px">Your favourites come first. The rest change every day.</p>
+      ${TEN.map(([p, f]) => `<div class="li ten"><span>${p}</span><span class="row">${f ? '' : `<button class="ib" aria-label="Swap this phrase">${ico.swap}</button>`}${heart(f)}</span></div>`).join('')}
+      <div class="grow"></div>${btn('Start', true)}</div>`),
+    loudListen: () => phone(`<div class="bgfield" style="left:0;top:392px">${F.voice({ h: 200, y: 100, amp: 62, t: 1.1, r: 6 })}</div><div class="view" style="padding-bottom:0">${loudBar(4)}
+      <div class="say" style="height:260px"><h1 class="t-statement c-heat">I can take this one step at a time.</h1></div><div style="height:206px"></div>
+      <div class="row" style="justify-content:center"><button class="tb">Leave this one out</button></div></div>${pads('pause', 'Pause')}`),
+    mirrorSetup: () => phone(`<div class="view">${bar(ib('back', 'Back'))}<h1 class="t-statement c-heat" style="margin:12px 0 14px">Which mirror?</h1><p class="t-body c-body" style="margin-bottom:26px">Stand where you can see your own eyes.</p>
+      <div class="picks">${pick(1, 'This phone', 'The front camera shows you to yourself. The picture is never saved or sent.')}${pick(0, 'A real mirror', 'Put the phone down nearby. Baseline says each phrase, then waits for you.')}</div>
+      <div style="margin-top:14px">${more('Time to say it', '6 seconds')}<div class="li" style="min-height:56px">Move on by itself<div class="tog on"></div></div></div>
+      <div class="grow"></div><p class="t-label c-muted" style="margin-bottom:14px">Your phone will ask to use the camera. It turns off when you finish.</p>${btn('Continue', true)}</div>`),
+    mirrorHear: () => phone(`${mirror(0)}<div class="bgfield" style="left:0;top:340px;z-index:1">${F.voice({ h: 160, y: 80, amp: 40, r: 12, t: 0.9 })}</div><div class="view" style="padding-bottom:0">${loudBar(5)}
+      <div style="height:380px"></div><p class="t-label c-signal turn">Listen</p><div class="say up"><h1 class="t-statement c-heat">My voice deserves to be heard.</h1></div></div>${pads('pause', 'Pause')}`),
+    mirrorSay: () => phone(`${mirror(1)}<div class="bgfield" style="left:0;top:340px;z-index:1">${F.voice({ h: 160, y: 80, talk: 0, r: 12, wait: 0.46 })}</div><div class="view" style="padding-bottom:0">${loudBar(5)}
+      <div style="height:380px"></div><p class="t-label c-voice turn">Your turn</p><div class="say up"><h1 class="mineword c-voice">My voice deserves to be heard.</h1></div><div class="row" style="justify-content:center;margin-top:12px"><button class="tb">Hear it again</button></div></div>${pads('pause', 'Pause')}`),
+    mirrorReal: () => phone(`<div class="view" style="padding-bottom:0">${loudBar(7)}<p class="t-label c-voice" style="margin-top:44px">Your turn</p><h1 class="farword c-voice" style="margin-top:16px">I can ask for help.</h1></div>
+      <div class="bgfield" style="left:0;top:560px">${F.voice({ h: 100, y: 50, talk: 0, r: 12, wait: 0.7 })}</div><p class="t-body c-muted" style="position:absolute;left:24px;right:24px;bottom:64px;text-align:center">Tap anywhere to pause.<br>The screen stays on until you finish.</p>`),
+    loudDone: () => phone(`<div class="view">${bar('<span></span>', ib('close', 'Close'))}<h1 class="t-title c-heat">Ten phrases, said out loud.</h1><p class="t-body c-body" style="margin:6px 0 14px">Did any feel like yours? Mark them and they’ll be there tomorrow.</p>
+      ${TEN.map(([p, f], i) => `<div class="li ten"><span>${p}</span>${heart(f || i === 5)}</div>`).join('')}
+      <div class="grow"></div>${btn('Done', true, null)}</div>`),
+    phraseBank: () => phone(`<div class="view" style="overflow:hidden"><div class="bar">${ib('back', 'Back')}<span></span>${ib('plus', 'Write your own')}</div><h1 class="t-title c-heat" style="margin-top:4px">Phrases</h1>
+      <div class="inp" style="margin:8px 0 14px">${ico.search}<span class="t-body">Search 150 phrases</span></div><div class="chips" style="margin-bottom:10px;flex:none"><button class="chip on">Favourites</button><button class="chip">Morning</button><button class="chip">Worth</button><button class="chip">Courage</button><button class="chip">Attention</button></div>
+      ${[['I am good enough.'], ['It will be a great day.'], ['I finish what matters and leave the rest.', 1], ['I’ll pay attention to the positive.'], ['I can begin again at any hour.'], ['I have handled hard days before.'], ['I don’t have to earn rest.'], ['I can be nervous and still do it.']].map(([p, mine]) => `<div class="li bank"><button class="ib" aria-label="Hear it">${ico.play}</button><span class="${mine ? 't-voice c-voice' : ''}" style="flex:1">${p}</span>${heart(1)}</div>`).join('')}</div>`),
+    phraseOwn: () => phone(`<div class="view">${bar(ib('close', 'Close'))}<h1 class="t-title c-heat" style="margin-top:12px">Write one of your own</h1><p class="t-body c-body" style="margin-top:8px">Short enough to say in one breath.</p>
+      <p class="t-voice-l c-voice" style="margin-top:28px;padding-bottom:16px;border-bottom:1px solid var(--line-signal)">I finish what matters and leave the rest.<span class="caret"></span></p>
+      <p class="t-label c-muted" style="margin:22px 0 10px">Or start from</p><div class="chips"><button class="chip">Today I will</button><button class="chip">I am allowed to</button><button class="chip">I can</button></div>
+      <h2 class="t-heading c-heat" style="margin:36px 0 4px">Hear it in your own voice</h2><p class="t-body c-body" style="margin-bottom:12px">Record it once and it plays back in place of Baseline’s voice.</p>
+      <div class="li" style="border-bottom:1px solid var(--line-faint);min-height:60px"><button class="ib" style="margin-left:-12px" aria-label="Play your recording">${ico.play}</button><span class="t-label c-voice" style="flex:1;margin-left:-12px">Your voice, 0:03</span><button class="tb" style="margin-right:-12px">Record again</button></div>
+      <div class="grow"></div>${btn('Add to my favourites', true, 'plus')}</div>`)
+  });
   window.Screens = { S, rapid, complete, keys, ico, btn, tabs, T, size, session, bankQ: Q };
 })();

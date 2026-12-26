@@ -27,7 +27,7 @@ export function Playback({ id, onRemove }: { id: string; onRemove?: () => void }
 }
 
 /** Records on this device. The sound is never transcribed, because that would mean sending it somewhere. */
-export function RecordButton({ onRecorded }: { onRecorded: (audioId: string) => void }) {
+export function RecordButton({ onRecorded, label = 'Answer by voice' }: { onRecorded: (audioId: string) => void; label?: string }) {
   const [since, setSince] = useState<number | null>(null), [seconds, setSeconds] = useState(0), [problem, setProblem] = useState(''), [asking, setAsking] = useState(false);
   const rec = useRef<MediaRecorder | null>(null), live = useRef(true), done = useRef(onRecorded);
   done.current = onRecorded;
@@ -53,7 +53,7 @@ export function RecordButton({ onRecorded }: { onRecorded: (audioId: string) => 
   };
   const on = since !== null;
   return <>
-    <button type="button" className={`btn square ${on ? 'fill' : ''}`} aria-label={on ? `Stop recording, ${clock(seconds)}` : 'Answer by voice'} onClick={() => (on ? rec.current?.stop() : void start())}><Icon name={on ? 'stop' : 'mic'} /></button>
+    <button type="button" className={`btn square ${on ? 'fill' : ''}`} aria-label={on ? `Stop recording, ${clock(seconds)}` : label} onClick={() => (on ? rec.current?.stop() : void start())}><Icon name={on ? 'stop' : 'mic'} /></button>
     {(on || problem || asking) && <p className="t-label above" role="status">{asking ? 'Waiting for the microphone.' : problem || `Recording, ${clock(seconds)}. Tap to stop.`}</p>}
   </>;
 }

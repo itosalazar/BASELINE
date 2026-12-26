@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { defaultSettings, type Entry, type Reflection, type ResetRecord, type Session, type Settings } from '../domain/types';
+import { defaultLoud, type Loud, type OwnPhrase } from '../domain/daily';
 import { db, type AudioClip } from './db';
 
 /* Everything the app knows, held in memory and written through to this device. Nothing is ever sent anywhere. */
@@ -12,8 +13,9 @@ export interface State {
   entries: Entry[];
   reflections: Reflection[];
   resets: ResetRecord[];
+  loud: Loud;
 }
-const empty = (): State => ({ ready: false, unsaved: false, settings: defaultSettings, sessions: [], entries: [], reflections: [], resets: [] });
+const empty = (): State => ({ ready: false, unsaved: false, settings: defaultSettings, sessions: [], entries: [], reflections: [], resets: [], loud: defaultLoud });
 let state = empty();
 const listeners = new Set<() => void>();
 const set = (patch: Partial<State>) => { state = { ...state, ...patch }; listeners.forEach((l) => l()); };
@@ -28,8 +30,8 @@ export const newId = () => crypto.randomUUID?.() ?? Array.from(crypto.getRandomV
 export const store = {
   async load() {
     try {
-      const [sessions, entries, reflections, resets, settings] = await Promise.all([db.all('sessions'), db.all('entries'), db.all('reflections'), db.all('resets'), db.settings()]);
-      set({ ready: true, sessions, entries, reflections, resets, settings: { ...defaultSettings, ...settings } });
+      const [sessions, entries, reflections, resets, settings, loud] = await Promise.all([db.all('sessions'), db.all('entries'), db.all('reflections'), db.all('resets'), db.settings(), db.loud()]);
+      set({ ready: true, sessions, entries, reflections, resets, settings: { ...defaultSettings, ...settings }, loud: { ...defaultLoud, ...loud } });
     } catch (e) { console.error('Could not open storage', e); set({ ready: true, unsaved: true }); }
   },
   settings(patch: Partial<Settings>) { const settings = { ...state.settings, ...patch }; set({ settings }); void write(db.saveSettings(settings)); },
@@ -43,19 +45,25 @@ export const store = {
   },
   reflection(r: Reflection) { set({ reflections: upsert(state.reflections, r) }); void write(db.put('reflections', r)); },
   reset() { const r = { id: newId(), at: Date.now() }; set({ resets: [...state.resets, r] }); void write(db.put('resets', r)); },
+  loud(patch: Partial<Loud>) { const loud = { ...state.loud, ...patch }; set({ loud }); void write(db.saveLoud(loud)); },
+  removeOwnPhrase(p: OwnPhrase) {
+    const { own, favourites } = state.loud;
+    store.loud({ own: own.filter((o) => o.key !== p.key), favourites: favourites.filter((k) => k !== p.key) });
+    if (p.audioId) store.removeAudio(p.audioId);
+  },
   async audio(clip: AudioClip) { await write(db.put('audio', clip)); },
   removeAudio(id: string) { if (!usesAudio(id)) void write(db.remove('audio', id)); },
   async deleteEverything() { await db.clear(); state = { ...empty(), ready: true }; listeners.forEach((l) => l()); },
 };
-const usesAudio = (id: string) => state.entries.some((e) => e.audioId === id) || state.reflections.some((r) => r.items.some((i) => i.audioId === id));
+const usesAudio = (id: string) => state.entries.some((e) => e.audioId === id) || state.loud.own.some((p) => p.audioId === id) || state.reflections.some((r) => r.items.some((i) => i.audioId === id));
 
 /** One readable file with everything, recordings included. */
 export async function exportFile(): Promise<File> {
   const clips = await db.all('audio').catch(() => []);
   const audio = clips.map(({ data, ...c }) => { let s = ''; for (const b of new Uint8Array(data)) s += String.fromCharCode(b); return { ...c, base64: btoa(s) }; });
-  const { settings, sessions, entries, reflections, resets } = state;
-  const { statements } = await import('../content/statements');
-  const text = JSON.stringify({ app: 'Baseline', version: 1, exportedAt: new Date().toISOString(), settings, entries, reflections, sessions, resets, audio, statements: statements.map(({ id, text }) => ({ id, text })) }, null, 2);
+  const { settings, sessions, entries, reflections, resets, loud } = state;
+  const { statements } = await import('../content/statements'), { phrases } = await import('../content/phrases');
+  const text = JSON.stringify({ app: 'Baseline', version: 1, exportedAt: new Date().toISOString(), settings, entries, reflections, sessions, resets, sayOutLoud: loud, audio, statements: statements.map(({ id, text }) => ({ id, text })), phrases }, null, 2);
   return new File([text], `baseline-${new Date().toISOString().slice(0, 10)}.json`, { type: 'application/json' });
 }
 

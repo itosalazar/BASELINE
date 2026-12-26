@@ -169,5 +169,21 @@
     <path d="M60 80.77A33.5 33.5 0 1 0 42 80.77M${bleed ? -3000 : 0} 82H42M60 82H${bleed ? 3600 : 597}" fill="none" stroke="currentColor" stroke-width="6"/><path d="M39.54 82A11.46 11.46 0 1 1 62.46 82A11.46 11.46 0 1 1 39.54 82ZM45 79H57L51 89Z" fill="currentColor" fill-rule="evenodd"/>
     <path transform="translate(133.43 11.78)" d="${LETTERS}" fill="currentColor" fill-rule="evenodd"/></svg>`;
 
-  window.Fields = { horizon, horizonBody, depth, node, glyph, sessionRing, settle, settleBody, mark, lockup, svg, opening, openingBody, cover, book };
+  /* VOICE: sound travelling out along the baseline from the point. talk 0..1; at 0 the line is flat and waiting. */
+  function voice({ w = 390, h = 160, y = h / 2, talk = 1, amp = 34, t = 0, n = 5, color = 'var(--line-signal)', point = true, r = 5, wait = 0, cx = w / 2, spread = 0.3 }) {
+    let o = '';
+    for (let i = n - 1; i >= 0; i--) {
+      let d = ''; const k = amp * talk * (1 - i * 0.2);
+      for (let x = 0; x <= w; x += 3) {
+        const u = (x - cx) / (w * spread), a = Math.abs(x - cx), env = Math.exp(-u * u * 1.4) * Math.min(1, a / 26), beat = 0.45 + 0.55 * Math.abs(Math.sin(a * 0.034 + 0.6 + t));
+        d += (x ? 'L' : 'M') + x + ' ' + n1(y + (i % 2 ? -1 : 1) * k * env * beat * (0.68 * Math.sin(a * 0.2 - t - i * 0.5) + 0.32 * Math.sin(a * 0.37 + i * 0.8)));
+      }
+      if (i === 0 || talk > 0) o += `<path d="${d}" fill="none" stroke="${color}" stroke-width="${i ? 1 : 2.5}" stroke-opacity="${(i ? 0.62 - i * 0.11 : 1).toFixed(2)}" stroke-linejoin="round"/>`;
+    }
+    if (wait) o += `<path d="M${n1(cx - cx * wait)} ${y}H${n1(cx + (w - cx) * wait)}" stroke="var(--text-voice)" stroke-width="4"/>`;
+    if (point) o += `<circle cx="${cx}" cy="${y}" r="${r}" fill="${wait ? 'var(--text-voice)' : color}"/>` + (r > 8 ? `<path d="M${n1(cx - r * 0.52)} ${n1(y - r * 0.28)}h${n1(r * 1.04)}L${cx} ${n1(y + r * 0.6)}Z" fill="var(--bg-base)"/>` : '');
+    return svg(w, h, o, 'voicefield');
+  }
+
+  window.Fields = { horizon, horizonBody, depth, node, glyph, sessionRing, settle, settleBody, mark, lockup, svg, opening, openingBody, cover, book, voice };
 })();

@@ -109,3 +109,17 @@
 /* settings */
 .compact .li { min-height: 46px; }
 .site { display: flex; align-items: center; height: 44px; margin: -6px 0 -10px; color: var(--text-signal); font: 600 17px/24px var(--font-instrument); text-decoration: underline; text-underline-offset: 4px; }
+
+/* say out loud */
+.doors.quad { gap: 14px; } .doors.quad .door { height: 149px; padding: 14px 20px 16px; } .doors.quad .veil { left: 156px; width: 110px; background: linear-gradient(90deg, #0a1127 30%, #0a112700); }
+.heart.on svg { fill: var(--bg-signal); }
+.picks { display: grid; } .pick { display: grid; grid-template-columns: 22px 1fr; gap: 16px; padding: 16px 16px 18px; text-align: left; background: none; border: 1px solid var(--line-mid); border-radius: 0; font: inherit; color: inherit; cursor: pointer; } .pick + .pick { margin-top: -1px; } .pick.on { background: var(--bg-tint); border-color: var(--line-signal); position: relative; }
+.radio { width: 22px; height: 22px; border: 1.5px solid var(--line-mid); border-radius: 50%; margin-top: 1px; display: grid; place-items: center; } .pick.on .radio { border-color: var(--bg-heat); } .pick.on .radio::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--bg-heat); }
+.li.ten { min-height: 50px; } .li.ten > span:first-child { flex: 1; } .li.ten .ib { width: 40px; } .li.ten .ib:last-child { margin-right: -10px; } .li.ten + .btn { margin-top: 0; }
+.li.ten .ic, .li.bank .ic { width: 20px; height: 20px; }
+.li.bank { min-height: 58px; gap: 4px; padding: 6px 0; } .li.bank .ib:first-child { margin-left: -12px; } .li.bank .ib:last-child { margin-right: -12px; }
+.say { display: grid; place-items: center; text-align: center; } .say.up { place-items: start center; } .say h1 { text-wrap: balance; } .turn { text-align: center; margin-bottom: 10px !important; font-size: 17px; }
+.mineword { font: 400 32px/42px var(--font-voice); letter-spacing: -.02em; } .farword { font: 400 60px/70px var(--font-voice); letter-spacing: -.03em; text-wrap: balance; }
+.pads { position: absolute; left: 0; right: 0; bottom: 34px; display: grid; grid-template-columns: 1fr 1.4fr 1fr; box-shadow: 0 34px 0 var(--bg-base); } .pad { height: 84px; display: grid; place-items: center; background: var(--bg-base); border: 1px solid var(--line-mid); border-width: 1px 0; color: var(--text-signal); padding: 0; border-radius: 0; cursor: pointer; } .pad.main { background: var(--bg-signal); color: var(--text-on-signal); } .pad .ic { width: 26px; height: 26px; }
+.mirror { position: absolute; left: 37px; top: 104px; width: 316px; height: 316px; border-radius: 50%; overflow: hidden; background: linear-gradient(#ff8a1c, #ff7a2e 55%, #d8301c); } .mirror svg { position: absolute; left: 0; top: 0; } .mirror .glow { position: absolute; left: 98px; top: 0; width: 120px; height: 316px; background: linear-gradient(#ffbe14, #ffbe1400); }
+.mring { position: absolute; left: 36px; top: 103px; width: 318px; height: 318px; border-radius: 50%; border: 2.5px solid var(--line-signal); } .mring.mine { border: 4px solid var(--text-voice); left: 35px; top: 102px; width: 320px; height: 320px; }
